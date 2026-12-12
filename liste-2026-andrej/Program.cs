@@ -24,7 +24,9 @@ namespace liste_2026_andrej
                 Console.WriteLine("7. Usmeren ");
                 Console.WriteLine("8. Povezan ");
                 Console.WriteLine("9. Belman Ford ");
-                Console.WriteLine("10. Dijkstra ");
+                Console.WriteLine("10. Kruskal ");
+                Console.WriteLine("11. Dijkstra");
+                Console.WriteLine("12. Prim");
                 Console.WriteLine("0. Kraj ");
                 izbor = Convert.ToInt32(Console.ReadLine());
                 switch (izbor)
@@ -74,13 +76,22 @@ namespace liste_2026_andrej
                             break;
                         default:
                             break;
-                        case 10:
+                    case 10:
+                        if (Prvi != null)
+                        {
+                            Prvi.Kruskal();
+                        }
+                        break;
+                    case 11:
                             Console.WriteLine("Unesite pocetni cvor");
                             int PocD = Convert.ToInt32(Console.ReadLine());
                             string rezD = Prvi.Dijkstra(PocD);
                             Console.WriteLine(rezD);
-                            break;
-                        }
+                        break;
+                    case 12:
+                        if (Prvi != null) Prvi.Prim();
+                        break;
+                }
             }
         }
     }

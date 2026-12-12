@@ -177,6 +177,87 @@ namespace liste_2026_andrej
             return rez;
         }
 
+        public void Kruskal()
+        {
+            List<grana_t> svi = new List<grana_t>();
+
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                foreach (grana g in grane[i])
+                {
+                    grana_t Nova = new grana_t();
+                    Nova.from = i;
+                    Nova.to = g.cvor;
+                    Nova.w = g.tezina;
+                    svi.Add(Nova);
+                    Console.WriteLine(svi.Count);
+                }
+            }
+            Console.WriteLine(svi.Count);
+            int br_oblasti = 0;
+            int[] Oblast = new int[Cvor.Length];
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                Oblast[i] = 0;
+            }
+            List<grana_t> resenje = new List<grana_t>();
+            while (resenje.Count < Cvor.Length - 1)
+            {
+                int min = svi[0].w;
+                int min_index = 0;
+                for (int i = 1; i < svi.Count; i++)
+                {
+                    if (svi[i].w < min)
+                    {
+                        min = svi[i].w;
+                        min_index = i;
+                    }
+                }
+                if ((Oblast[svi[min_index].from] == 0) && (Oblast[svi[min_index].to] == 0))
+                {
+                    br_oblasti++;
+                    Oblast[svi[min_index].from] = br_oblasti;
+                    Oblast[svi[min_index].to] = br_oblasti;
+                    resenje.Add(svi[min_index]);
+                }
+                if ((Oblast[svi[min_index].from] == 0) && (Oblast[svi[min_index].to] != 0))
+                {
+                    Oblast[svi[min_index].from] = Oblast[svi[min_index].to];
+                    resenje.Add(svi[min_index]);
+                }
+                if ((Oblast[svi[min_index].from] != 0) && (Oblast[svi[min_index].to] == 0))
+                {
+                    Oblast[svi[min_index].to] = Oblast[svi[min_index].from];
+                    resenje.Add(svi[min_index]);
+                }
+                if (Oblast[svi[min_index].from] != (Oblast[svi[min_index].to]))
+                {
+                    if ((Oblast[svi[min_index].from] != 0) && (Oblast[svi[min_index].to] != 0))
+                    {
+                        int stara = Oblast[svi[min_index].to];          // sacuvati PRE petlje!
+                        int nova = Oblast[svi[min_index].from];
+                        for (int i = 0; i < Cvor.Length; i++)
+                        {
+                            if (Oblast[i] == stara)
+                            {
+                                Oblast[i] = nova;
+                            }
+                        }
+                    }
+                    resenje.Add(svi[min_index]);
+                }
+                svi.RemoveAt(min_index);
+            }
+            Console.WriteLine("Resenje");
+            int ukupnaTezina = 0;
+            foreach (grana_t g in resenje)
+            {
+                Console.WriteLine($"Grana " + Cvor[g.from] + " - " + Cvor[g.to] + " Tezina: " + g.w.ToString());
+                ukupnaTezina += g.w;
+            }
+            Console.WriteLine($"Ukupna tezina stabla: {ukupnaTezina}");
+        }
+
         public string Dijkstra(int poc)
         {
             string rez = "";
@@ -218,6 +299,47 @@ namespace liste_2026_andrej
                 rez += $"Cvor {i} {Cvor[i]} Tezina {T[i]}\n";
             }
             return rez;
+        }
+
+        public void Prim()
+        {
+            if (Cvor == null || Cvor.Length == 0) return;
+            bool[] posecen = new bool[Cvor.Length];
+            List<grana_t> resenje = new List<grana_t>();
+            posecen[0] = true;
+            while (resenje.Count < Cvor.Length - 1)
+            {
+                int min = int.MaxValue;
+                grana_t minGrana = null;
+                for (int i = 0; i < Cvor.Length; i++)
+                {
+                    if (posecen[i])
+                    {
+                        foreach (grana g in grane[i])
+                        {
+                            if (!posecen[g.cvor] && g.tezina < min)
+                            {
+                                min = g.tezina;
+                                minGrana = new grana_t();
+                                minGrana.from = i;
+                                minGrana.to = g.cvor;
+                                minGrana.w = g.tezina;
+                            }
+                        }
+                    }
+                }
+                if (minGrana == null) break;
+                resenje.Add(minGrana);
+                posecen[minGrana.to] = true;
+            }
+            Console.WriteLine("Resenje: ");
+            int ukupnaTezina = 0;
+            foreach (grana_t g in resenje)
+            {
+                Console.WriteLine($"Grana " + Cvor[g.from] + " - " + Cvor[g.to] + " Tezina: " + g.w.ToString());
+                ukupnaTezina += g.w;
+            }
+            Console.WriteLine($"Ukupna tezina stabla: {ukupnaTezina}");
         }
     }
 }
